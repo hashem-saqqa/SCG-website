@@ -170,6 +170,10 @@
     document.body.appendChild(bar);
 
     var ticking = false;
+    /* Two thresholds, not one: the state only flips after 140px down and only
+       flips back under 60px. A single 40px line let any small scroll
+       correction bounce the header in and out on every frame. */
+    var shrunk = false;
 
     function paint() {
       ticking = false;
@@ -179,7 +183,9 @@
       var progress = scrollable > 0 ? Math.min(1, y / scrollable) : 0;
       bar.style.transform = 'scaleX(' + progress + ')';
 
-      header.classList.toggle('is-scrolled', y > 40);
+      if (y > 140) shrunk = true;
+      else if (y < 60) shrunk = false;
+      header.classList.toggle('is-scrolled', shrunk);
 
       if (prefersReduced) return;
       var media = document.querySelector('[data-page]:not([hidden]) .hero__media');

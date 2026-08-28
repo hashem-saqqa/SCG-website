@@ -19,14 +19,20 @@
   --gutter:       40px;
   --radius:       20px;
   --ease:         cubic-bezier(.2, .7, .2, 1);
+
+  /* Flow space reserved for the fixed header: logo height + inner padding +
+     border. It stays constant while the header shrinks, so the shrink never
+     resizes the document. */
+  --header-h:     133px;
 }
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
 
 body {
   margin: 0;
+  padding-top: var(--header-h);
   background: var(--sand);
   font-family: 'Raleway', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--ink);
@@ -221,9 +227,15 @@ main.is-leaving {
 
 /* ---------- header -------------------------------------------------------- */
 
+/* Fixed, not sticky: a sticky header is part of the flow, so shrinking it
+   shortened the document, scroll anchoring corrected `scrollTop` by the same
+   amount, the header crossed its threshold again and the pair oscillated —
+   the visible shake. Out of flow, the shrink costs zero layout. */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 60;
   background: rgba(225, 223, 217, .92);
   backdrop-filter: blur(14px);
@@ -246,6 +258,9 @@ main.is-leaving {
 .is-scrolled .site-header__inner { padding-top: 7px; padding-bottom: 7px; }
 
 .site-header__logo {
+  /* Block, so no inline line-box descender pads the header and throws off the
+     --header-h reservation. */
+  display: block;
   height: 104px;
   width: auto;
   mix-blend-mode: multiply;
@@ -1134,7 +1149,7 @@ main { animation: pageIn .5s var(--ease) both; }
 }
 
 @media (max-width: 860px) {
-  :root { --gutter: 22px; }
+  :root { --gutter: 22px; --header-h: 109px; }
 
   .nav {
     display: none;
@@ -1154,8 +1169,8 @@ main { animation: pageIn .5s var(--ease) both; }
   .nav__link { text-align: left; padding: 13px 14px; font-size: 16px; }
 
   .nav-toggle { display: inline-flex; }
-  /* Header stays sticky here too — `position: sticky` is still a positioned
-     ancestor, so the absolutely-positioned dropdown anchors to it correctly. */
+  /* The header is fixed here too, so it is still the positioned ancestor the
+     absolutely-positioned dropdown anchors to. */
   .site-header__inner { gap: 14px; }
   .site-header__logo { height: 80px; }
   .is-scrolled .site-header__logo { height: 56px; }
