@@ -698,8 +698,6 @@ main { animation: pageIn .5s var(--ease) both; }
   position: relative;
   height: 460px;
   user-select: none;
-  touch-action: none;
-  cursor: ew-resize;
   background: var(--ink);
 }
 .compare img {
@@ -742,10 +740,15 @@ main { animation: pageIn .5s var(--ease) both; }
   box-shadow: 0 6px 18px rgba(0, 0, 0, .32);
   display: grid;
   place-items: center;
-  font-size: 15px;
+  font-size: 30px;
+  line-height: 1;
   font-weight: 800;
   color: var(--green);
   z-index: 3;
+  /* Only the handle drags the wipe; the rest of the photo scrolls the page
+     normally on touch screens. */
+  touch-action: none;
+  cursor: ew-resize;
 }
 
 /* ---------- after-photo picker -------------------------------------------- */

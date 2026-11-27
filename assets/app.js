@@ -531,10 +531,11 @@
       paint();
     }
 
-    root.addEventListener('pointerdown', function (ev) {
+    // Drag starts on the round handle only, so swiping over the photos still
+    // scrolls the page on phones.
+    knob.addEventListener('pointerdown', function (ev) {
       ev.preventDefault();
-      if (root.setPointerCapture) { try { root.setPointerCapture(ev.pointerId); } catch (e) {} }
-      moveTo(ev.clientX);
+      if (knob.setPointerCapture) { try { knob.setPointerCapture(ev.pointerId); } catch (e) {} }
 
       function onMove(e) { moveTo(e.clientX); }
       function onUp() {
