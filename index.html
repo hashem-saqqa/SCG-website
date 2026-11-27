@@ -30,7 +30,12 @@
   "email": "info@superiorconstruc.com",
   "telephone": "+1-202-738-3036",
   "address": { "@type": "PostalAddress", "addressRegion": "MD", "addressCountry": "US" },
-  "areaServed": ["Maryland", "Washington, DC", "Northern Virginia"],
+  "areaServed": ["Maryland", "Washington, DC", "Northern Virginia", "Egypt"],
+  "department": {
+    "@type": "GeneralContractor",
+    "name": "Superior Construct Group — Egypt Branch",
+    "address": { "@type": "PostalAddress", "streetAddress": "107 Mirage City, 1st Settlement", "addressLocality": "New Cairo", "addressCountry": "EG" }
+  },
   "founder": { "@type": "Person", "name": "Seif Abaza", "jobTitle": "President & Chief Executive Officer" }
 }
 </script>
@@ -230,7 +235,7 @@
       </div>
       <div class="grid grid--4" style="margin-top:40px;gap:16px">
         <div class="cred" data-reveal><div class="cred__k">Entity</div><div class="cred__v">Superior Construct Group, LLC</div></div>
-        <div class="cred" data-reveal><div class="cred__k">Service area</div><div class="cred__v">Maryland · Washington, DC · Northern Virginia</div></div>
+        <div class="cred" data-reveal><div class="cred__k">Service area</div><div class="cred__v">Maryland · Washington, DC · Northern Virginia · New Cairo, Egypt</div></div>
         <div class="cred" data-reveal><div class="cred__k">Registrations</div><div class="cred__v">UEI &amp; CAGE on file</div></div>
         <div class="cred" data-reveal><div class="cred__k">Licensing</div><div class="cred__v">MHIC &amp; active contractor licenses</div></div>
       </div>
@@ -264,7 +269,7 @@
       <div>
         <p class="eyebrow">What we deliver</p>
         <h1 class="h1">Our Services</h1>
-        <p class="lede">Eleven service lines organised into two practices — <strong>Construction Services</strong> and <strong>Engineering Services</strong> — delivered under one point of contact.</p>
+        <p class="lede">Twelve service lines organised into two practices — <strong>Construction Services</strong> and <strong>Engineering Services</strong> — delivered under one point of contact.</p>
       </div>
       <div class="figure figure--short">
         <img src="img/our services.jpeg" alt="Completed interior renovation by Superior Construct Group">
@@ -280,7 +285,7 @@
         <div class="service-group__head">
           <div class="service-group__icon" aria-hidden="true">▣</div>
           <h2>Construction Services</h2>
-          <span class="service-group__count">5 service lines</span>
+          <span class="service-group__count">6 service lines</span>
         </div>
         <p class="service-group__intro">Delivery of the built work itself — from pre-construction through turnover — for residential, commercial, healthcare, and institutional clients.</p>
 
@@ -304,6 +309,10 @@
           <article class="service" data-reveal>
             <div class="service__head"><span class="service__num">C05</span><h3>Construction &amp; Project Management</h3></div>
             <p>Planning, coordinating, and overseeing a construction project from pre-construction through completion to ensure it is delivered on time, within budget, and to quality, safety, and design requirements.</p>
+          </article>
+          <article class="service" data-reveal>
+            <div class="service__head"><span class="service__num">C06</span><h3>Construction Quality Assurance</h3></div>
+            <p>Help design-build contractors, general contractors, owners’ representatives and developers identify mechanical, electrical and plumbing (MEP) issues while the work is still accessible. For quality assurance (QA), our team reviews how contractors plan, check and document the work. For quality control (QC) support, we compare selected installations with project requirements, witness agreed tests and follow up on corrections. Clients can engage either service or combine them, from early trade coordination through building turnover.</p>
           </article>
         </div>
       </div>
@@ -417,26 +426,79 @@
   <div class="section--white">
     <div class="wrap" style="padding-top:78px">
       <p class="eyebrow">Our work</p>
-      <h1 class="h1" style="max-width:16ch">Take a look at our recent project.</h1>
-      <p class="lede">Crafted with care and designed to make an impact. This project tells a story of creativity, collaboration, and results.</p>
+      <h1 class="h1" style="max-width:18ch">Built in Maryland. Now building in Egypt.</h1>
+      <p class="lede">Choose a branch to explore the projects delivered by each team.</p>
+
+      <!-- Branch switcher. Each card is a tab; the URL follows it
+           (#/projects/usa, #/projects/egypt) so a branch can be linked to. -->
+      <div class="branch-cards" role="tablist" aria-label="Branch">
+        <a class="branch-card" role="tab" id="tab-usa" href="#/projects/usa" aria-controls="panel-usa" data-branch="usa">
+          <img src="img/after8.webp" alt="">
+          <span class="branch-card__active">Viewing</span>
+          <span class="branch-card__body">
+            <span class="branch-card__flag"><img src="img/flag-us.svg" alt="">United States</span>
+            <span class="branch-card__title">Maryland HQ</span>
+            <span class="branch-card__meta"><span>MD · DC · Northern Virginia</span><span class="branch-card__count" data-branch-count="usa"></span></span>
+          </span>
+        </a>
+        <a class="branch-card" role="tab" id="tab-egypt" href="#/projects/egypt" aria-controls="panel-egypt" data-branch="egypt">
+          <img src="img/egypt/egypt-12.webp" alt="">
+          <span class="branch-card__active">Viewing</span>
+          <span class="branch-card__body">
+            <span class="branch-card__flag"><img src="img/flag-eg.svg" alt="">Egypt</span>
+            <span class="branch-card__title">Egypt Branch</span>
+            <span class="branch-card__meta"><span>New Cairo, Egypt</span><span class="branch-card__count" data-branch-count="egypt"></span></span>
+          </span>
+        </a>
+      </div>
     </div>
 
-    <div class="wrap" style="padding-top:58px;padding-bottom:20px">
-      <div class="compare-head" data-reveal>
-        <h2>From this — to this</h2>
-        <span>drag the handle to compare · choose an after shot below each one</span>
+    <div class="branch-panel" role="tabpanel" id="panel-usa" aria-labelledby="tab-usa">
+      <div class="wrap" style="padding-top:56px">
+        <div class="branch-divider">United States projects</div>
       </div>
-      <!-- Built from the PROJECTS list in assets/app.js -->
-      <div class="grid grid--2" id="project-comparisons" style="margin-top:26px;gap:24px"></div>
+
+      <div class="wrap" style="padding-top:40px;padding-bottom:20px">
+        <div class="compare-head">
+          <h2>From this — to this</h2>
+          <span>drag the handle to compare · choose an after shot below each one</span>
+        </div>
+        <!-- Built from the PROJECTS list in assets/app.js -->
+        <div class="grid grid--2" id="project-comparisons" style="margin-top:26px;gap:24px"></div>
+      </div>
+
+      <div class="wrap" style="padding-top:66px;padding-bottom:90px">
+        <div class="compare-head">
+          <h2>More completed work</h2>
+          <span>Maryland · Washington, DC · Northern Virginia</span>
+        </div>
+        <!-- Built from the SHOWCASE list in assets/app.js -->
+        <div id="project-showcase" style="margin-top:26px"></div>
+      </div>
     </div>
 
-    <div class="wrap" style="padding-top:66px;padding-bottom:90px">
-      <div class="compare-head" data-reveal>
-        <h2>More completed work</h2>
-        <span>finished projects from across the portfolio</span>
+    <div class="branch-panel" role="tabpanel" id="panel-egypt" aria-labelledby="tab-egypt" hidden>
+      <div class="wrap" style="padding-top:56px">
+        <div class="branch-divider">Egypt projects</div>
       </div>
-      <!-- Built from the SHOWCASE list in assets/app.js -->
-      <div id="project-showcase" style="margin-top:26px"></div>
+
+      <div class="wrap" style="padding-top:40px;padding-bottom:20px">
+        <div class="compare-head">
+          <h2>From this — to this</h2>
+          <span>drag the handle to compare</span>
+        </div>
+        <!-- Built from the EGYPT_PROJECTS list in assets/app.js -->
+        <div class="grid grid--2" id="egypt-comparisons" style="margin-top:26px;gap:24px"></div>
+      </div>
+
+      <div class="wrap" style="padding-top:66px;padding-bottom:90px">
+        <div class="compare-head">
+          <h2>More completed work</h2>
+          <span>107 Mirage City, 1st Settlement, New Cairo, Egypt</span>
+        </div>
+        <!-- Built from the EGYPT_SHOWCASE list in assets/app.js -->
+        <div id="egypt-showcase" style="margin-top:26px"></div>
+      </div>
     </div>
   </div>
 
@@ -475,7 +537,7 @@
 
     <div class="wrap grid grid--4" style="padding-top:46px;gap:16px">
       <div class="cred" data-reveal><div class="cred__k">Entity</div><div class="cred__v">Superior Construct Group, LLC</div></div>
-      <div class="cred" data-reveal><div class="cred__k">Service area</div><div class="cred__v">Maryland · Washington, DC · Northern Virginia</div></div>
+      <div class="cred" data-reveal><div class="cred__k">Service area</div><div class="cred__v">Maryland · Washington, DC · Northern Virginia · New Cairo, Egypt</div></div>
       <div class="cred" data-reveal><div class="cred__k">Registrations</div><div class="cred__v">UEI &amp; CAGE on file</div></div>
       <div class="cred" data-reveal><div class="cred__k">Licensing</div><div class="cred__v">MHIC &amp; active contractor licenses</div></div>
     </div>
@@ -622,6 +684,10 @@
             <div class="contact-line__k">Service area</div>
             <span class="contact-line__v">MD · DC · Northern Virginia</span>
           </div>
+          <div class="contact-line">
+            <div class="contact-line__k">Egypt branch</div>
+            <span class="contact-line__v">107 Mirage City, 1st Settlement, New Cairo, Egypt</span>
+          </div>
         </div>
 
         <form class="form" id="contact-form" data-mailto="mabaza@superiorconstruc.com" novalidate>
@@ -664,7 +730,7 @@
   <div class="wrap site-footer__inner">
     <div>
       <img src="img/logo.webp" alt="Superior Construct Group">
-      <p>General contracting, MEP design and coordination, commissioning, and building-performance services across Maryland, Washington, DC, and Northern Virginia.</p>
+      <p>General contracting, MEP design and coordination, commissioning, and building-performance services across Maryland, Washington, DC, and Northern Virginia, with a branch in New Cairo, Egypt.</p>
     </div>
     <div>
       <div class="site-footer__title">Pages</div>
@@ -684,6 +750,7 @@
         <li><a href="mailto:mabaza@superiorconstruc.com">mabaza@superiorconstruc.com</a></li>
         <li><a href="mailto:info@superiorconstruc.com">info@superiorconstruc.com</a></li>
         <li><a href="tel:+12027383036">(202) 738-3036</a></li>
+        <li>Egypt branch: 107 Mirage City, 1st Settlement, New Cairo, Egypt</li>
       </ul>
     </div>
   </div>

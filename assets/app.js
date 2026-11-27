@@ -21,10 +21,19 @@
 
   /* ---------------------------------------------------------------- router */
 
+  // "#/projects/egypt" -> ['projects', 'egypt']
+  function hashParts() {
+    return (location.hash || '').replace(/^#\/?/, '').split(/[?#]/)[0].toLowerCase().split('/');
+  }
+
   function pageFromHash() {
-    var raw = (location.hash || '').replace(/^#\/?/, '').split(/[?#]/)[0].toLowerCase();
+    var raw = hashParts()[0];
     if (!raw) return 'home';
     return PAGES.indexOf(raw) > -1 ? raw : 'home';
+  }
+
+  function branchFromHash() {
+    return hashParts()[1] === 'egypt' ? 'egypt' : 'usa';
   }
 
   function showPage(id, scroll) {
@@ -55,7 +64,9 @@
 
     if (scroll !== false) window.scrollTo(0, 0);
 
+    currentPage = id;
     closeNav();
+    if (id === 'projects') selectBranch(branchFromHash());
     setupReveal();
     if (id === 'home') startCounters();
   }
@@ -65,10 +76,21 @@
   var LEAVE_MS = 180;
   var pending = null;
   var booted = false;
+  var currentPage = null;
 
   function route() {
     var next = pageFromHash();
     var main = document.getElementById('main');
+
+    // Switching branch inside Our Work swaps the panel in place: no page
+    // transition and no jump back to the top.
+    if (booted && next === 'projects' && currentPage === 'projects') {
+      window.clearTimeout(pending);
+      if (main) main.classList.remove('is-leaving');
+      selectBranch(branchFromHash());
+      setupReveal();
+      return;
+    }
 
     if (!booted || prefersReduced || !main) {
       booted = true;
@@ -392,17 +414,17 @@
     return block;
   }
 
-  function renderProjects() {
-    var root = document.getElementById('project-comparisons');
+  function renderProjects(list, rootId) {
+    var root = document.getElementById(rootId);
     if (!root || root.childElementCount) return;
-    PROJECTS.forEach(function (p, i) { root.appendChild(buildProject(p, i)); });
+    list.forEach(function (p, i) { root.appendChild(buildProject(p, i)); });
   }
 
-  function renderShowcase() {
-    var root = document.getElementById('project-showcase');
+  function renderShowcase(list, rootId) {
+    var root = document.getElementById(rootId);
     if (!root || root.childElementCount) return;
 
-    SHOWCASE.forEach(function (item) {
+    list.forEach(function (item) {
       var card = document.createElement('figure');
       card.className = 'work-card';
       card.setAttribute('data-reveal', 'zoom');
@@ -417,6 +439,72 @@
       root.appendChild(card);
     });
   }
+
+  /* ------------------------------------------------------- Egypt branch */
+
+  /* Before/after pairs. Source photos are "img/Egypt N before.jpeg" and
+     "img/Egypt N.jpeg"; both were exported to the same 1200x900 canvas
+     (img/egypt/egypt-NN-before.webp / -after.webp) so the wipe lines up. */
+  var EGYPT_PROJECTS = [
+    { label: 'Kitchen renovation',         before: 'img/egypt/egypt-01-before.webp', after: ['img/egypt/egypt-01-after.webp'] },
+    { label: 'Bathroom renovation',        before: 'img/egypt/egypt-02-before.webp', after: ['img/egypt/egypt-02-after.webp'] },
+    { label: 'Living room fit-out',        before: 'img/egypt/egypt-03-before.webp', after: ['img/egypt/egypt-03-after.webp'] },
+    { label: 'Living room fit-out',        before: 'img/egypt/egypt-05-before.webp', after: ['img/egypt/egypt-05-after.webp'] },
+    { label: 'Reception hall finishing',   before: 'img/egypt/egypt-10-before.webp', after: ['img/egypt/egypt-10-after.webp'] },
+    { label: 'Vaulted dining room',        before: 'img/egypt/egypt-18-before.webp', after: ['img/egypt/egypt-18-after.webp'] }
+  ];
+
+  /* Egypt photos with no "before" shot. Edit `title` and `tag` per photo to
+     give each a real caption. */
+  var EGYPT_SHOWCASE = [4, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25]
+    .map(function (num) {
+      var n = num < 10 ? '0' + num : String(num);
+      return { src: 'img/egypt/egypt-' + n + '.webp', title: 'Egypt project ' + n, tag: 'Interior finishing' };
+    });
+
+  /* ----------------------------------------------------- branch switcher */
+
+  var BRANCH_COUNTS = {
+    usa:   PROJECTS.length + SHOWCASE.length,
+    egypt: EGYPT_PROJECTS.length + EGYPT_SHOWCASE.length
+  };
+
+  function selectBranch(id) {
+    var tabs = document.querySelectorAll('.branch-card[role="tab"]');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-branch') === id;
+      tabs[i].setAttribute('aria-selected', String(on));
+      tabs[i].tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(tabs[i].getAttribute('aria-controls'));
+      if (panel) panel.hidden = !on;
+    }
+    // Egypt is built on first view so its photos don't load with the US tab.
+    if (id === 'egypt') {
+      renderProjects(EGYPT_PROJECTS, 'egypt-comparisons');
+      renderShowcase(EGYPT_SHOWCASE, 'egypt-showcase');
+    }
+  }
+
+  (function initBranchTabs() {
+    var counts = document.querySelectorAll('[data-branch-count]');
+    for (var i = 0; i < counts.length; i++) {
+      counts[i].textContent = BRANCH_COUNTS[counts[i].getAttribute('data-branch-count')] + ' projects';
+    }
+
+    // Arrow keys move between the two branch tabs.
+    var list = document.querySelector('.branch-cards');
+    if (!list) return;
+    list.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+      var tabs = [].slice.call(list.querySelectorAll('[role="tab"]'));
+      var idx = tabs.indexOf(document.activeElement);
+      if (idx < 0) return;
+      ev.preventDefault();
+      var next = tabs[(idx + (ev.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      next.focus();
+      next.click();
+    });
+  })();
 
   // Keep the handle a sliver away from the edges so it stays grabbable.
   function clampPct(value) { return Math.max(2, Math.min(98, value)); }
@@ -468,8 +556,8 @@
     paint();
   }
 
-  renderProjects();
-  renderShowcase();
+  renderProjects(PROJECTS, 'project-comparisons');
+  renderShowcase(SHOWCASE, 'project-showcase');
 
   /* ------------------------------------------------------------ the form */
 
