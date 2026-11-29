@@ -454,13 +454,31 @@
     { label: 'Vaulted dining room',        before: 'img/egypt/egypt-18-before.webp', after: ['img/egypt/egypt-18-after.webp'] }
   ];
 
-  /* Egypt photos with no "before" shot. Edit `title` and `tag` per photo to
-     give each a real caption. */
-  var EGYPT_SHOWCASE = [4, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 17, 19, 20, 21, 22, 23, 24, 25]
-    .map(function (num) {
-      var n = num < 10 ? '0' + num : String(num);
-      return { src: 'img/egypt/egypt-' + n + '.webp', title: 'Egypt project ' + n, tag: 'Interior finishing' };
-    });
+  /* Egypt photos with no "before" shot: [photo number, caption]. */
+  var EGYPT_SHOWCASE = [
+    [4,  'Classic Reception Hall'],
+    [6,  'Contemporary Media Lounge'],
+    [7,  'Modern Reception Interior'],
+    [8,  'Statement Ceiling Lounge'],
+    [9,  'Elegant Formal Living Room'],
+    [11, 'Refined Home Office'],
+    [12, 'Modern Formal Dining Room'],
+    [13, 'Decorative Flooring & Reception'],
+    [14, 'Contemporary Bathroom Interior'],
+    [15, 'Classic Paneled Living Room'],
+    [16, 'Contemporary Reception Lounge'],
+    [17, 'Glass Staircase & Living Space'],
+    [19, 'Contemporary Bathroom Vanity'],
+    [20, 'Traditional Reception Interior'],
+    [21, 'Illuminated Domed Exterior'],
+    [22, 'Decorative Entrance Hall'],
+    [23, 'Elegant Interior Landing'],
+    [24, 'Domed Poolside Exterior'],
+    [25, 'Contemporary Living Lounge']
+  ].map(function (row) {
+    var n = row[0] < 10 ? '0' + row[0] : String(row[0]);
+    return { src: 'img/egypt/egypt-' + n + '.webp', title: row[1], tag: 'Egypt project ' + n };
+  });
 
   /* ----------------------------------------------------- branch switcher */
 

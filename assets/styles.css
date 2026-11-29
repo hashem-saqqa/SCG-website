@@ -1037,6 +1037,10 @@ main { animation: pageIn .5s var(--ease) both; }
 .contact-line:hover { border-color: rgba(32, 157, 80, .5); background: rgba(32, 157, 80, .05); }
 .contact-line__k { font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
 .contact-line__v { display: block; margin-top: 7px; font-size: 16px; font-weight: 700; color: var(--green-dark); white-space: nowrap; }
+/* Street addresses are longer than an email: give each one the full row
+   and let it wrap on narrow screens instead of spilling out of the box. */
+.contact-line--address { grid-column: 1 / -1; }
+.contact-line--address .contact-line__v { white-space: normal; line-height: 1.45; }
 
 .form {
   margin-top: 36px;
