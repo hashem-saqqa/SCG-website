@@ -446,12 +446,12 @@
      "img/Egypt N.jpeg"; both were exported to the same 1200x900 canvas
      (img/egypt/egypt-NN-before.webp / -after.webp) so the wipe lines up. */
   var EGYPT_PROJECTS = [
-    { label: 'Kitchen renovation',         before: 'img/egypt/egypt-01-before.webp', after: ['img/egypt/egypt-01-after.webp'] },
+    { label: 'Modern Formal Dining Room',  before: 'img/egypt/egypt-12-before.webp', after: ['img/egypt/egypt-12-after.webp'] },
     { label: 'Bathroom renovation',        before: 'img/egypt/egypt-02-before.webp', after: ['img/egypt/egypt-02-after.webp'] },
     { label: 'Living room fit-out',        before: 'img/egypt/egypt-03-before.webp', after: ['img/egypt/egypt-03-after.webp'] },
     { label: 'Living room fit-out',        before: 'img/egypt/egypt-05-before.webp', after: ['img/egypt/egypt-05-after.webp'] },
     { label: 'Reception hall finishing',   before: 'img/egypt/egypt-10-before.webp', after: ['img/egypt/egypt-10-after.webp'] },
-    { label: 'Vaulted dining room',        before: 'img/egypt/egypt-18-before.webp', after: ['img/egypt/egypt-18-after.webp'] }
+    { label: 'Contemporary Reception Lounge', before: 'img/egypt/egypt-16-before.webp', after: ['img/egypt/egypt-16-after.webp'] }
   ];
 
   /* Egypt photos with no "before" shot: [photo number, caption]. */
@@ -462,11 +462,9 @@
     [8,  'Statement Ceiling Lounge'],
     [9,  'Elegant Formal Living Room'],
     [11, 'Refined Home Office'],
-    [12, 'Modern Formal Dining Room'],
     [13, 'Decorative Flooring & Reception'],
     [14, 'Contemporary Bathroom Interior'],
     [15, 'Classic Paneled Living Room'],
-    [16, 'Contemporary Reception Lounge'],
     [17, 'Glass Staircase & Living Space'],
     [19, 'Contemporary Bathroom Vanity'],
     [20, 'Traditional Reception Interior'],
@@ -477,7 +475,7 @@
     [25, 'Contemporary Living Lounge']
   ].map(function (row) {
     var n = row[0] < 10 ? '0' + row[0] : String(row[0]);
-    return { src: 'img/egypt/egypt-' + n + '.webp', title: row[1], tag: 'Egypt project ' + n };
+    return { src: 'img/egypt/egypt-' + n + '.webp', title: row[1], tag: 'Interior design' };
   });
 
   /* ----------------------------------------------------- branch switcher */
